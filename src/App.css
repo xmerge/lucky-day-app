@@ -18,9 +18,14 @@ body {
   max-width: 600px;
   margin: 0 auto;
   padding: 40px 20px;
+  padding-top: max(40px, env(safe-area-inset-top));
+  padding-bottom: max(20px, env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  box-sizing: border-box;
 }
 
 header {
@@ -130,12 +135,15 @@ main {
   color: white;
   border: none;
   padding: 15px 40px;
+  min-height: 44px;
   font-size: 1.2rem;
   font-weight: bold;
   border-radius: 50px;
   cursor: pointer;
   box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
   transition: transform 0.2s, background 0.3s;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
 }
 
 .spin-btn:hover:not(:disabled) {
@@ -211,6 +219,17 @@ footer {
   
   header h1 {
     font-size: 1.8rem;
+  }
+
+  main {
+    padding: 20px;
+  }
+
+  .winner-name {
+    font-size: 2.5rem;
+  }
+}
+ font-size: 1.8rem;
   }
 
   main {
